@@ -1,0 +1,35 @@
+---
+import MainLayout from "@/layouts/MainLayout.astro";
+
+import Hero from "@/components/hero.astro";
+import TrustStrip from "@/components/TrustStrip.astro";
+import CardGrid from "@/components/card-grid.astro";
+
+import { projects } from "@/data/projects";
+---
+
+<MainLayout
+  title="Bracol — Suha marina, održavanje plovila i brodogradnja"
+  description="Bracol na otoku Rabu nudi suhu marinu, suhi vez, održavanje plovila i brodograđevne usluge."
+>
+
+  <Hero
+    videoSrcs={[
+      "/videos/bracol1.mp4",
+      "/videos/bracol2.mp4",
+    ]}
+    maxVideoSeconds={7}
+    posterSrc="/images/project-01.jpg"
+    headlineTop="Vaše plovilo."
+    headlineMasked="Naša briga."
+  />
+
+
+  <TrustStrip />
+
+
+  <CardGrid
+    cards={projects}
+  />
+
+</MainLayout>

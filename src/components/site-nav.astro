@@ -1,0 +1,543 @@
+---
+/*
+ * Replace this with the real Bracol number later.
+ */
+ const phoneDisplay = '+385 XX XXX XXXX';
+const phoneHref = 'tel:+385000000000';
+---
+
+<header
+  class="site-nav"
+  data-site-nav
+>
+  <div class="site-nav-inner site-shell">
+
+    <!-- LEFT / LOGO -->
+    <a
+      href="/"
+      class="nav-logo"
+      aria-label="Bracol home"
+    >
+      <img
+        src="/images/bracol_logo_header.png"
+        alt=""
+        class="nav-logo-image"
+        loading="eager"
+        decoding="async"
+      />
+    </a>
+
+
+    <!-- CENTER / DESKTOP -->
+    <nav
+      class="nav-links"
+      aria-label="Main navigation"
+    >
+      <a
+        href="/suha-marina"
+        class="nav-link"
+      >
+        SUHA MARINA
+      </a>
+
+      <a
+        href="/odrzavanje"
+        class="nav-link"
+      >
+        ODRŽAVANJE
+      </a>
+
+      <a
+        href="/bracol470"
+        class="nav-link"
+      >
+        BRACOL 470
+      </a>
+
+      <a
+        href="/korisni-linkovi"
+        class="nav-link"
+      >
+        KORISNI LINKOVI
+      </a>
+
+      <a
+        href="/#contact"
+        class="nav-link"
+      >
+        KONTAKT
+      </a>
+    </nav>
+
+
+    <!-- RIGHT / DESKTOP -->
+    <div class="nav-actions">
+
+      <a
+        class="nav-phone"
+        href={phoneHref}
+      >
+        <span
+          class="nav-phone-icon"
+          aria-hidden="true"
+        >
+          ☎
+        </span>
+
+        <span>
+          {phoneDisplay}
+        </span>
+      </a>
+
+
+      <div
+        class="language-switcher"
+        aria-label="Language"
+      >
+        <button
+          type="button"
+          class="language-button is-current"
+          data-language="en"
+          aria-label="English"
+          title="English"
+        >
+          <span aria-hidden="true">
+            🇬🇧
+          </span>
+
+          <span>
+            EN
+          </span>
+        </button>
+
+
+        <button
+          type="button"
+          class="language-button"
+          data-language="de"
+          aria-label="Deutsch"
+          title="Deutsch"
+        >
+          <span aria-hidden="true">
+            🇩🇪
+          </span>
+
+          <span>
+            DE
+          </span>
+        </button>
+      </div>
+
+    </div>
+
+
+    <!-- MOBILE MENU BUTTON -->
+    <button
+      type="button"
+      class="mobile-menu-toggle"
+      aria-label="Open menu"
+      aria-expanded="false"
+      aria-controls="mobile-menu"
+      data-menu-open
+    >
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+
+  </div>
+</header>
+
+
+
+<!-- =========================================
+     MOBILE FULLSCREEN MENU
+========================================= -->
+
+<div
+  id="mobile-menu"
+  class="mobile-menu"
+  aria-hidden="true"
+  data-mobile-menu
+>
+
+  <!-- MOBILE HEADER -->
+  <div class="mobile-menu-header">
+
+    <a
+      href="/"
+      class="mobile-menu-logo"
+      aria-label="Bracol home"
+    >
+      <img
+        src="/images/bracol_logo_header.png"
+        alt=""
+        class="mobile-menu-logo-image"
+        loading="eager"
+        decoding="async"
+      />
+    </a>
+
+
+    <button
+      type="button"
+      class="mobile-menu-close"
+      aria-label="Close menu"
+      data-menu-close
+    ></button>
+
+  </div>
+
+
+  <!-- MOBILE CONTENT -->
+  <div class="mobile-menu-content">
+
+    <nav
+      class="mobile-nav-links"
+      aria-label="Mobile navigation"
+    >
+
+      <a href="/suha-marina">
+        <span>Suha marina</span>
+
+        <span
+          class="mobile-link-arrow"
+          aria-hidden="true"
+        >
+          +
+        </span>
+      </a>
+
+
+      <a href="/odrzavanje">
+        <span>Održavanje</span>
+
+        <span
+          class="mobile-link-arrow"
+          aria-hidden="true"
+        >
+          +
+        </span>
+      </a>
+
+
+      <a href="/bracol470">
+        <span>Bracol 470</span>
+
+        <span
+          class="mobile-link-arrow"
+          aria-hidden="true"
+        >
+          +
+        </span>
+      </a>
+
+
+      <a href="/korisni-linkovi">
+        <span>Korisni linkovi</span>
+
+        <span
+          class="mobile-link-arrow"
+          aria-hidden="true"
+        >
+          +
+        </span>
+      </a>
+
+
+      <a href="/#contact">
+        <span>Kontakt</span>
+
+        <span
+          class="mobile-link-arrow"
+          aria-hidden="true"
+        >
+          ↗
+        </span>
+      </a>
+
+    </nav>
+
+
+
+    <!-- MOBILE PHONE -->
+    <a
+      class="mobile-phone"
+      href={phoneHref}
+    >
+      <span aria-hidden="true">
+        ☎
+      </span>
+
+      <span>
+        {phoneDisplay}
+      </span>
+    </a>
+
+
+
+    <!-- MOBILE LANGUAGES -->
+    <div
+      class="mobile-languages"
+      aria-label="Language"
+    >
+      <button
+        type="button"
+        class="language-button is-current"
+        data-language="en"
+        aria-label="English"
+      >
+        <span aria-hidden="true">
+          🇬🇧
+        </span>
+
+        <span>
+          EN
+        </span>
+      </button>
+
+
+      <button
+        type="button"
+        class="language-button"
+        data-language="de"
+        aria-label="Deutsch"
+      >
+        <span aria-hidden="true">
+          🇩🇪
+        </span>
+
+        <span>
+          DE
+        </span>
+      </button>
+    </div>
+
+  </div>
+</div>
+
+
+
+<script>
+  const navbar =
+    document.querySelector<HTMLElement>(
+      '[data-site-nav]'
+    );
+
+  const mobileMenu =
+    document.querySelector<HTMLElement>(
+      '[data-mobile-menu]'
+    );
+
+  const openButton =
+    document.querySelector<HTMLButtonElement>(
+      '[data-menu-open]'
+    );
+
+  const closeButton =
+    document.querySelector<HTMLButtonElement>(
+      '[data-menu-close]'
+    );
+
+  const mobileLinks =
+    mobileMenu?.querySelectorAll<HTMLAnchorElement>(
+      'a'
+    );
+
+
+  /*
+   * NAV BACKGROUND ON SCROLL
+   */
+
+  const updateNavbar = () => {
+    if (!navbar) return;
+
+    navbar.classList.toggle(
+      'is-scrolled',
+      window.scrollY > 40
+    );
+  };
+
+
+  updateNavbar();
+
+
+  window.addEventListener(
+    'scroll',
+    updateNavbar,
+    {
+      passive: true,
+    }
+  );
+
+
+
+  /*
+   * MOBILE MENU
+   */
+
+  const openMenu = () => {
+    if (
+      !mobileMenu ||
+      !openButton
+    ) {
+      return;
+    }
+
+
+    mobileMenu.classList.add(
+      'is-open'
+    );
+
+
+    mobileMenu.setAttribute(
+      'aria-hidden',
+      'false'
+    );
+
+
+    openButton.setAttribute(
+      'aria-expanded',
+      'true'
+    );
+
+
+    document.documentElement.classList.add(
+      'menu-open'
+    );
+  };
+
+
+  const closeMenu = () => {
+    if (
+      !mobileMenu ||
+      !openButton
+    ) {
+      return;
+    }
+
+
+    mobileMenu.classList.remove(
+      'is-open'
+    );
+
+
+    mobileMenu.setAttribute(
+      'aria-hidden',
+      'true'
+    );
+
+
+    openButton.setAttribute(
+      'aria-expanded',
+      'false'
+    );
+
+
+    document.documentElement.classList.remove(
+      'menu-open'
+    );
+  };
+
+
+  openButton?.addEventListener(
+    'click',
+    openMenu
+  );
+
+
+  closeButton?.addEventListener(
+    'click',
+    closeMenu
+  );
+
+
+  mobileLinks?.forEach((link) => {
+    link.addEventListener(
+      'click',
+      closeMenu
+    );
+  });
+
+
+  document.addEventListener(
+    'keydown',
+    (event) => {
+      if (event.key === 'Escape') {
+        closeMenu();
+      }
+    }
+  );
+
+
+
+  /*
+   * LANGUAGE BUTTONS
+   */
+
+  const languageButtons =
+    document.querySelectorAll<HTMLButtonElement>(
+      '[data-language]'
+    );
+
+
+  const setLanguage = (
+    language: string
+  ) => {
+    document.documentElement.lang =
+      language;
+
+
+    localStorage.setItem(
+      'bracol-language',
+      language
+    );
+
+
+    languageButtons.forEach(
+      (button) => {
+        button.classList.toggle(
+          'is-current',
+          button.dataset.language === language
+        );
+      }
+    );
+  };
+
+
+  const storedLanguage =
+    localStorage.getItem(
+      'bracol-language'
+    );
+
+
+  if (
+    storedLanguage === 'en' ||
+    storedLanguage === 'de'
+  ) {
+    setLanguage(
+      storedLanguage
+    );
+  }
+
+
+  languageButtons.forEach(
+    (button) => {
+      button.addEventListener(
+        'click',
+        () => {
+          const language =
+            button.dataset.language;
+
+
+          if (language) {
+            setLanguage(language);
+          }
+        }
+      );
+    }
+  );
+</script>
+
+
+

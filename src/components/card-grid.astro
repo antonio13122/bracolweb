@@ -1,0 +1,82 @@
+---
+import type { ProjectCard } from "@/data/projects";
+
+interface Props {
+  cards: ProjectCard[];
+}
+
+const { cards } = Astro.props;
+---
+
+<section
+  id="work"
+  class="section-card-grid"
+>
+  <div class="card-grid">
+
+    <div class="card-grid-wrapper">
+
+      {
+        cards.map((card) => (
+          <article class="card">
+
+            <a
+              class="card-content"
+              href={card.href}
+              aria-label={`Otvori ${card.titleTop} ${card.titleMasked}`}
+            >
+
+              <!-- TEXT -->
+              <div class="card-text">
+
+                <h2 class="typography-card-headline">
+
+                  <span>
+                    {
+                      card.titleTop
+                        .split("\n")
+                        .map((line, index, lines) => (
+                          <>
+                            {line}
+
+                            {
+                              index < lines.length - 1 && (
+                                <br />
+                              )
+                            }
+                          </>
+                        ))
+                    }
+                  </span>
+
+                  <br />
+
+                  <span
+                    class="card-text-masked"
+                    style={`--card-mask-image: url("${card.image}")`}
+                  >
+                    {card.titleMasked}
+                  </span>
+
+                </h2>
+
+              </div>
+
+
+              <!-- FULL IMAGE -->
+              <div
+                class="card-image"
+                style={`background-image: url("${card.image}")`}
+                aria-hidden="true"
+              ></div>
+
+            </a>
+
+          </article>
+        ))
+      }
+
+    </div>
+
+  </div>
+</section>

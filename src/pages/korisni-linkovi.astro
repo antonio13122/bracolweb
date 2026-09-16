@@ -1,0 +1,770 @@
+---
+import MainLayout from "@/layouts/MainLayout.astro";
+
+import SiteNav from "@/components/site-nav.astro";
+import SiteFooter from "@/components/site-footer.astro";
+import FloatingContact from "@/components/floating-contact.astro";
+
+import { usefulSections } from "@/data/useful-links";
+---
+
+<MainLayout
+  title="Korisni linkovi — Bracol"
+  description="Korisni kontakti, marine, benzinske postaje, lučke kapetanije i važni brojevi za nautičare."
+>
+  <div class="useful-page">
+    <SiteNav />
+    <FloatingContact />
+
+    <main class="useful-main">
+
+      <!-- PAGE INTRO -->
+      <header class="useful-hero site-shell">
+        <p class="useful-eyebrow">
+          Bracol / Informacije
+        </p>
+
+        <div class="useful-hero-grid">
+          <h1>
+            Korisni
+            <span>linkovi.</span>
+          </h1>
+
+          <p>
+            Korisne informacije i kontakti za sigurniju
+            i jednostavniju plovidbu Jadranom.
+          </p>
+        </div>
+      </header>
+
+
+      <!-- TABS -->
+      <section
+        class="useful-directory site-shell"
+        data-useful-directory
+      >
+
+        <div
+          class="useful-tabs"
+          role="tablist"
+          aria-label="Kategorije korisnih informacija"
+        >
+          {
+            usefulSections.map((section, index) => (
+              <button
+                class:list={[
+                  "useful-tab",
+                  index === 0 && "is-active",
+                ]}
+                type="button"
+                role="tab"
+                aria-selected={index === 0 ? "true" : "false"}
+                data-tab={section.id}
+              >
+                <span class="tab-number">
+                  0{index + 1}
+                </span>
+
+                <span>
+                  {section.label}
+                </span>
+              </button>
+            ))
+          }
+        </div>
+
+
+        <!-- TAB PANELS -->
+        <div class="useful-panels">
+          {
+            usefulSections.map((section, sectionIndex) => (
+              <section
+                class:list={[
+                  "useful-panel",
+                  sectionIndex === 0 && "is-active",
+                ]}
+                data-panel={section.id}
+                role="tabpanel"
+              >
+
+                <div class="useful-panel-header">
+                  <div>
+                    <p class="useful-panel-eyebrow">
+                      {section.eyebrow}
+                    </p>
+
+                    <h2>
+                      {section.title}
+                    </h2>
+                  </div>
+
+                  <p class="useful-panel-description">
+                    {section.description}
+                  </p>
+                </div>
+
+
+                <div class="useful-list">
+                  {
+                    section.items.map((item, index) => (
+                      <article class="useful-item">
+
+                        <span class="useful-item-number">
+                          {String(index + 1).padStart(2, "0")}
+                        </span>
+
+                        <div class="useful-item-main">
+                          <h3>
+                            {item.name}
+                          </h3>
+
+                          {
+                            item.meta && (
+                              <p>
+                                {item.meta}
+                              </p>
+                            )
+                          }
+                        </div>
+
+
+                        <div class="useful-item-contact">
+                          {
+                            item.phone && (
+                              <a
+                                href={`tel:${item.phone.replace(/\s/g, "")}`}
+                              >
+                                {item.phone}
+
+                                <svg
+                                  viewBox="0 0 24 24"
+                                  aria-hidden="true"
+                                >
+                                  <path d="M5 12h14" />
+                                  <path d="m13 6 6 6-6 6" />
+                                </svg>
+                              </a>
+                            )
+                          }
+
+                          {
+                            item.email && (
+                              <a href={`mailto:${item.email}`}>
+                                {item.email}
+                              </a>
+                            )
+                          }
+
+                          {
+                            item.url && (
+                              <a
+                                href={item.url}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                >
+  {item.linkLabel ?? "Otvori"}
+</a>
+                            )
+                          }
+                        </div>
+
+                      </article>
+                    ))
+                  }
+                </div>
+
+              </section>
+            ))
+          }
+        </div>
+
+      </section>
+    </main>
+
+    <SiteFooter />
+  </div>
+</MainLayout>
+
+
+<script>
+  const directories =
+    document.querySelectorAll<HTMLElement>(
+      "[data-useful-directory]"
+    );
+
+  directories.forEach((directory) => {
+    const tabs =
+      directory.querySelectorAll<HTMLButtonElement>(
+        "[data-tab]"
+      );
+
+    const panels =
+      directory.querySelectorAll<HTMLElement>(
+        "[data-panel]"
+      );
+
+    tabs.forEach((tab) => {
+      tab.addEventListener("click", () => {
+        const target =
+          tab.dataset.tab;
+
+        tabs.forEach((button) => {
+          const isActive =
+            button === tab;
+
+          button.classList.toggle(
+            "is-active",
+            isActive
+          );
+
+          button.setAttribute(
+            "aria-selected",
+            String(isActive)
+          );
+        });
+
+        panels.forEach((panel) => {
+          panel.classList.toggle(
+            "is-active",
+            panel.dataset.panel === target
+          );
+        });
+      });
+    });
+  });
+</script>
+
+
+<style>
+  .useful-page {
+    min-height: 100vh;
+
+    background: var(--background);
+    color: var(--foreground);
+  }
+
+
+  /* =====================================
+     INTRO
+  ===================================== */
+
+  .useful-main {
+    padding-top: 150px;
+  }
+
+
+  .useful-hero {
+    padding-top: clamp(60px, 8vw, 120px);
+    padding-bottom: clamp(80px, 10vw, 150px);
+  }
+
+
+  .useful-eyebrow,
+  .useful-panel-eyebrow {
+    margin: 0 0 28px;
+
+    color: var(--accent);
+
+    font-size: 10px;
+    font-weight: 700;
+
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+  }
+
+
+  .useful-hero-grid {
+    display: grid;
+
+    grid-template-columns:
+      minmax(0, 1.45fr)
+      minmax(260px, 0.55fr);
+
+    align-items: end;
+
+    gap: clamp(50px, 9vw, 160px);
+  }
+
+
+  .useful-hero h1 {
+    margin: 0;
+
+    max-width: 900px;
+
+    font-size:
+      clamp(72px, 10vw, 170px);
+
+    font-weight: 700;
+
+    line-height: 0.8;
+
+    letter-spacing: -0.075em;
+  }
+
+
+  .useful-hero h1 span {
+    display: block;
+
+    color: var(--accent);
+  }
+
+
+  .useful-hero-grid > p {
+    margin: 0 0 8px;
+
+    max-width: 390px;
+
+    color:
+      rgba(255, 255, 255, 0.52);
+
+    font-size:
+      clamp(15px, 1.3vw, 19px);
+
+    line-height: 1.55;
+  }
+
+
+  /* =====================================
+     DIRECTORY
+  ===================================== */
+
+  .useful-directory {
+    padding-bottom:
+      clamp(100px, 12vw, 180px);
+  }
+
+
+  /* =====================================
+     TABS
+  ===================================== */
+
+  .useful-tabs {
+    display: grid;
+
+    grid-template-columns:
+    repeat(6, minmax(0, 1fr));
+
+    border-top:
+      1px solid var(--grid-line);
+
+    border-bottom:
+      1px solid var(--grid-line);
+  }
+
+
+  .useful-tab {
+    position: relative;
+
+    display: flex;
+    flex-direction: column;
+
+    gap: 30px;
+
+    min-height: 150px;
+
+    padding:
+      24px 26px 28px;
+
+    border: 0;
+
+    border-right:
+      1px solid var(--grid-line);
+
+    background: transparent;
+
+    color:
+      rgba(255, 255, 255, 0.48);
+
+    cursor: pointer;
+
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 600;
+
+    text-align: left;
+
+    transition:
+      color 200ms ease,
+      background-color 200ms ease;
+  }
+
+
+  .useful-tab:last-child {
+    border-right: 0;
+  }
+
+
+  .tab-number {
+    color:
+      rgba(255, 255, 255, 0.25);
+
+    font-size: 9px;
+
+    letter-spacing: 0.14em;
+
+    transition:
+      color 200ms ease;
+  }
+
+
+  .useful-tab::after {
+    content: "";
+
+    position: absolute;
+
+    left: 0;
+    bottom: -1px;
+
+    width: 100%;
+    height: 2px;
+
+    background: var(--accent);
+
+    transform: scaleX(0);
+    transform-origin: left;
+
+    transition:
+      transform 250ms ease;
+  }
+
+
+  .useful-tab:hover,
+  .useful-tab.is-active {
+    color: var(--white);
+
+    background:
+      rgba(255, 255, 255, 0.025);
+  }
+
+
+  .useful-tab.is-active::after {
+    transform: scaleX(1);
+  }
+
+
+  .useful-tab.is-active
+  .tab-number {
+    color: var(--accent);
+  }
+
+
+  /* =====================================
+     PANELS
+  ===================================== */
+
+  .useful-panel {
+    display: none;
+  }
+
+
+  .useful-panel.is-active {
+    display: block;
+  }
+
+
+  .useful-panel-header {
+    display: grid;
+
+    grid-template-columns:
+      minmax(0, 1.4fr)
+      minmax(250px, 0.6fr);
+
+    gap: clamp(50px, 10vw, 160px);
+
+    align-items: end;
+
+    padding:
+      clamp(75px, 9vw, 130px)
+      0
+      clamp(50px, 6vw, 85px);
+  }
+
+
+  .useful-panel-header h2 {
+    margin: 0;
+
+    font-size:
+      clamp(45px, 5.5vw, 90px);
+
+    line-height: 0.95;
+
+    letter-spacing: -0.055em;
+  }
+
+
+  .useful-panel-description {
+    margin: 0;
+
+    max-width: 400px;
+
+    color:
+      rgba(255, 255, 255, 0.45);
+
+    font-size: 14px;
+
+    line-height: 1.6;
+  }
+
+
+  /* =====================================
+     ROWS
+  ===================================== */
+
+  .useful-list {
+    border-top:
+      1px solid var(--grid-line);
+  }
+
+
+  .useful-item {
+    display: grid;
+
+    grid-template-columns:
+      70px
+      minmax(0, 1fr)
+      minmax(180px, auto);
+
+    align-items: center;
+
+    min-height: 108px;
+
+    border-bottom:
+      1px solid var(--grid-line);
+
+    transition:
+      background-color 200ms ease;
+  }
+
+
+  .useful-item:hover {
+    background:
+      rgba(255, 255, 255, 0.025);
+  }
+
+
+  .useful-item-number {
+    color:
+      rgba(255, 255, 255, 0.22);
+
+    font-size: 9px;
+
+    letter-spacing: 0.15em;
+  }
+
+
+  .useful-item-main {
+    padding:
+      26px 30px 26px 0;
+  }
+
+
+  .useful-item-main h3 {
+    margin: 0;
+
+    color: var(--white);
+
+    font-size:
+      clamp(20px, 2vw, 30px);
+
+    font-weight: 600;
+
+    line-height: 1;
+
+    letter-spacing: -0.035em;
+  }
+
+
+  .useful-item-main p {
+    margin:
+      10px 0 0;
+
+    color:
+      rgba(255, 255, 255, 0.38);
+
+    font-size: 12px;
+  }
+
+
+  .useful-item-contact {
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: flex-end;
+
+    gap: 7px;
+  }
+
+
+  .useful-item-contact a {
+    display: inline-flex;
+
+    align-items: center;
+
+    gap: 12px;
+
+    color:
+      rgba(255, 255, 255, 0.6);
+
+    font-size: 12px;
+
+    transition:
+      color 180ms ease;
+  }
+
+
+  .useful-item-contact a:hover {
+    color: var(--accent);
+  }
+
+
+  .useful-item-contact svg {
+    width: 15px;
+    height: 15px;
+
+    fill: none;
+
+    stroke: currentColor;
+
+    stroke-width: 1.5;
+
+    stroke-linecap: round;
+    stroke-linejoin: round;
+
+    transition:
+      transform 180ms ease;
+  }
+
+
+  .useful-item-contact a:hover svg {
+    transform:
+      translateX(4px);
+  }
+
+
+  /* =====================================
+     MOBILE
+  ===================================== */
+
+  @media only screen and (max-width: 760px) {
+
+    .useful-main {
+      padding-top: 90px;
+    }
+
+
+    .useful-hero {
+      padding-top: 55px;
+      padding-bottom: 70px;
+    }
+
+
+    .useful-hero-grid {
+      grid-template-columns: 1fr;
+
+      gap: 38px;
+    }
+
+
+    .useful-hero h1 {
+      font-size:
+        clamp(64px, 20vw, 100px);
+    }
+
+
+    .useful-hero-grid > p {
+      max-width: 320px;
+    }
+
+
+    /*
+     * Mobile tabs:
+     * horizontal scrolling instead of squeezing
+     * four buttons into one screen.
+     */
+
+    .useful-tabs {
+      display: flex;
+
+      overflow-x: auto;
+
+      scrollbar-width: none;
+    }
+
+
+    .useful-tabs::-webkit-scrollbar {
+      display: none;
+    }
+
+
+    .useful-tab {
+      flex:
+        0 0
+        min(70vw, 250px);
+
+      min-height: 112px;
+
+      gap: 22px;
+
+      padding:
+        20px 18px;
+
+      font-size: 13px;
+    }
+
+
+    .useful-panel-header {
+      grid-template-columns: 1fr;
+
+      gap: 25px;
+
+      padding:
+        65px 0
+        40px;
+    }
+
+
+    .useful-panel-header h2 {
+      font-size:
+        clamp(42px, 13vw, 65px);
+    }
+
+
+    .useful-panel-description {
+      max-width: 320px;
+    }
+
+
+    .useful-item {
+      grid-template-columns:
+        38px minmax(0, 1fr);
+
+      min-height: 118px;
+
+      padding:
+        20px 0;
+    }
+
+
+    .useful-item-main {
+      padding: 0;
+    }
+
+
+    .useful-item-main h3 {
+      font-size: 20px;
+    }
+
+
+    .useful-item-contact {
+      grid-column:
+        2 / -1;
+
+      align-items: flex-start;
+
+      margin-top: 16px;
+    }
+
+  }
+
+</style>

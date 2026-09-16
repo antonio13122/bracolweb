@@ -1,0 +1,90 @@
+---
+import "@/styles/global.css";
+
+import SiteNav from "@/components/site-nav.astro";
+import FloatingContact from "@/components/floating-contact.astro";
+import SiteFooter from "@/components/site-footer.astro";
+
+
+interface Props {
+  title?: string;
+  description?: string;
+  lang?: string;
+}
+
+
+const {
+  title = "Bracol — Marine & Dry Dock",
+  description = "Bracol marine, shipyard and dry dock services.",
+  lang = "hr",
+} = Astro.props;
+---
+
+<!doctype html>
+
+<html lang={lang}>
+
+  <head>
+
+    <meta charset="UTF-8" />
+
+
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1"
+    />
+
+
+    <meta
+      name="description"
+      content={description}
+    />
+
+
+    <meta
+      name="robots"
+      content="index, follow, max-image-preview:large"
+    />
+
+
+    <title>{title}</title>
+
+  </head>
+
+
+  <body>
+
+    <div class="min-h-screen bg-background">
+
+      <!-- =========================================
+           GLOBAL NAVIGATION
+      ========================================== -->
+
+      <SiteNav />
+
+
+      <!-- =========================================
+           FLOATING CONTACT BUTTONS
+      ========================================== -->
+
+      <FloatingContact />
+
+
+      <!-- =========================================
+           PAGE CONTENT
+      ========================================== -->
+
+      <slot />
+
+
+      <!-- =========================================
+           GLOBAL FOOTER
+      ========================================== -->
+
+      <SiteFooter />
+
+    </div>
+
+  </body>
+
+</html>

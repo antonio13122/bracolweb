@@ -1,0 +1,440 @@
+---
+interface Props {
+  videoSrcs: string[];
+  posterSrc: string;
+  headlineTop: string;
+  headlineMasked: string;
+  maxVideoSeconds?: number;
+}
+
+const {
+  videoSrcs,
+  posterSrc,
+  headlineTop,
+  headlineMasked,
+  maxVideoSeconds = 10,
+} = Astro.props;
+
+const firstVideo = videoSrcs[0] ?? '';
+---
+
+<section
+  class="hero"
+  data-hero
+>
+  <video
+    class="hero-media"
+    data-hero-video
+    data-video-sources={JSON.stringify(videoSrcs)}
+    data-max-video-seconds={maxVideoSeconds}
+    src={firstVideo}
+    autoplay
+    muted
+    playsinline
+    preload="auto"
+    poster={posterSrc}
+  ></video>
+
+  <div
+    class="hero-video-tint"
+    aria-hidden="true"
+  ></div>
+
+  <div class="hero-overlay"></div>
+
+  <div class="hero-headline site-shell">
+
+    <h1 class="sr-only">
+      {headlineTop} {headlineMasked}
+    </h1>
+
+    <div class="hero-headline-inner">
+
+      <div
+        class="hero-title-group"
+        aria-hidden="true"
+      >
+        <div class="headline-top">
+          {headlineTop}
+        </div>
+    
+        <div
+          class="text-mask"
+          data-hero-mask
+          data-mask-text={headlineMasked}
+          style={`--hero-poster: url("${posterSrc}")`}
+        >
+          <span class="text-mask-fallback">
+            {headlineMasked}
+          </span>
+    
+          <canvas
+            class="text-mask-canvas"
+          ></canvas>
+        </div>
+      </div>
+    
+    
+      <!-- CTA BUTTON -->
+      <div class="hero-cta-wrap">
+        <a
+          href="/#contact"
+          class="hero-cta"
+          aria-label="Zatraži ponudu"
+        >
+          <span class="hero-cta-text">
+            Zatraži ponudu
+          </span>
+    
+          <span
+            class="hero-cta-arrow"
+            aria-hidden="true"
+          >
+            <svg viewBox="0 0 24 24">
+              <path d="M7 17 17 7" />
+              <path d="M9 7h8v8" />
+            </svg>
+          </span>
+        </a>
+      </div>
+    
+    </div>
+
+  </div>
+</section>
+
+<script>
+  const hero =
+    document.querySelector<HTMLElement>(
+      '[data-hero]'
+    );
+
+  const video =
+    hero?.querySelector<HTMLVideoElement>(
+      '[data-hero-video]'
+    );
+
+  const root =
+    hero?.querySelector<HTMLElement>(
+      '[data-hero-mask]'
+    );
+
+  const canvas =
+    root?.querySelector<HTMLCanvasElement>(
+      '.text-mask-canvas'
+    );
+
+  const fallback =
+    root?.querySelector<HTMLElement>(
+      '.text-mask-fallback'
+    );
+
+
+  /* ---------------------------------------
+     VIDEO PLAYLIST
+  --------------------------------------- */
+
+  if (video) {
+    const rawSources =
+      video.dataset.videoSources;
+
+    const maxSeconds =
+      Number(
+        video.dataset.maxVideoSeconds ?? 10
+      );
+
+    let sources: string[] = [];
+
+    try {
+      sources =
+        JSON.parse(rawSources ?? '[]');
+    } catch {
+      sources = [];
+    }
+
+    let currentVideoIndex = 0;
+    let switchingVideo = false;
+
+
+    const playCurrentVideo = async () => {
+      if (!sources.length) {
+        return;
+      }
+
+      hero?.classList.toggle(
+  'is-second-video',
+  currentVideoIndex === 1
+);
+      switchingVideo = true;
+
+      video.src =
+        sources[currentVideoIndex];
+
+      video.load();
+
+      try {
+        await video.play();
+      } catch {
+        /*
+         * Muted autoplay should normally work,
+         * but we keep this safe for browsers
+         * with stricter autoplay behavior.
+         */
+      }
+
+      switchingVideo = false;
+    };
+
+
+    const nextVideo = () => {
+      if (
+        switchingVideo ||
+        sources.length <= 1
+      ) {
+        return;
+      }
+
+      currentVideoIndex =
+        (currentVideoIndex + 1) %
+        sources.length;
+
+      playCurrentVideo();
+    };
+
+
+    /*
+     * Change video after max 7 seconds.
+     */
+    video.addEventListener(
+      'timeupdate',
+      () => {
+        if (
+          video.currentTime >=
+          maxSeconds
+        ) {
+          nextVideo();
+        }
+      }
+    );
+
+
+    /*
+     * If a video itself is shorter
+     * than 7 seconds, switch when it ends.
+     */
+    video.addEventListener(
+      'ended',
+      nextVideo
+    );
+  }
+
+
+  /* ---------------------------------------
+     VIDEO INSIDE MASKED TEXT
+  --------------------------------------- */
+
+  if (
+    root &&
+    video &&
+    canvas &&
+    fallback &&
+    !window.matchMedia(
+      '(prefers-reduced-motion: reduce)'
+    ).matches
+  ) {
+    const context =
+      canvas.getContext('2d');
+
+    const maskText =
+      root.dataset.maskText ??
+      fallback.textContent?.trim() ??
+      '';
+
+    let animationFrame = 0;
+
+
+    const resizeCanvas = () => {
+      const rect =
+        root.getBoundingClientRect();
+
+      const dpr =
+        Math.min(
+          window.devicePixelRatio || 1,
+          2
+        );
+
+      canvas.width =
+        Math.max(
+          1,
+          Math.round(
+            rect.width * dpr
+          )
+        );
+
+      canvas.height =
+        Math.max(
+          1,
+          Math.round(
+            rect.height * dpr
+          )
+        );
+    };
+
+
+    const draw = () => {
+      if (!context) {
+        return;
+      }
+
+      if (
+        video.readyState >= 2 &&
+        video.videoWidth > 0 &&
+        video.videoHeight > 0
+      ) {
+        const width =
+          canvas.width;
+
+        const height =
+          canvas.height;
+
+        context.clearRect(
+          0,
+          0,
+          width,
+          height
+        );
+
+        const videoRatio =
+          video.videoWidth /
+          video.videoHeight;
+
+        const canvasRatio =
+          width /
+          height;
+
+        let drawWidth =
+          width;
+
+        let drawHeight =
+          height;
+
+
+        if (
+          videoRatio >
+          canvasRatio
+        ) {
+          drawHeight =
+            height;
+
+          drawWidth =
+            height *
+            videoRatio;
+        } else {
+          drawWidth =
+            width;
+
+          drawHeight =
+            width /
+            videoRatio;
+        }
+
+
+        const x =
+          (width - drawWidth) /
+          2;
+
+        const y =
+          (height - drawHeight) /
+          2;
+
+
+        const rect =
+          root.getBoundingClientRect();
+
+        const scale =
+          width /
+          Math.max(
+            rect.width,
+            1
+          );
+
+
+        const fontSize =
+          parseFloat(
+            getComputedStyle(
+              fallback
+            ).fontSize
+          ) * scale;
+
+
+        const fontFamily =
+          getComputedStyle(
+            fallback
+          ).fontFamily;
+
+
+        context.save();
+
+        context.filter =
+          `blur(${12 * scale}px) saturate(140%) brightness(220%)`;
+
+        context.drawImage(
+          video,
+          x,
+          y,
+          drawWidth,
+          drawHeight
+        );
+
+        context.restore();
+
+
+        context.globalCompositeOperation =
+          'destination-in';
+
+        context.fillStyle =
+          '#fff';
+
+        context.font =
+          `700 ${fontSize}px ${fontFamily}`;
+
+        context.textAlign =
+          'center';
+
+        context.textBaseline =
+          'middle';
+
+        context.fillText(
+          maskText,
+          width / 2,
+          height / 2
+        );
+
+
+        context.globalCompositeOperation =
+          'source-over';
+
+        root.classList.add(
+          'is-masked'
+        );
+      }
+
+      animationFrame =
+        requestAnimationFrame(
+          draw
+        );
+    };
+
+
+    const observer =
+      new ResizeObserver(
+        resizeCanvas
+      );
+
+    observer.observe(root);
+
+    resizeCanvas();
+
+    draw();
+  }
+</script>

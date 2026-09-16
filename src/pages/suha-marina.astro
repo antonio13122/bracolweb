@@ -1,0 +1,1258 @@
+---
+import MainLayout from "@/layouts/MainLayout.astro";
+
+/*
+  Replace the image files below with the real Bracol photography.
+  IMPORTANT FOR SEO + ACCESSIBILITY: keep each alt accurate to the actual image.
+  Do not keep an alt just because it contains a keyword if the photo shows something else.
+*/
+const media = {
+  hero: {
+    src: "/images/suha-marina/bracol-suha-marina-suhi-vez.webp",
+    alt: "Brodovi smješteni na suhom vezu u Bracol suhoj marini",
+  },
+  storage: {
+    src: "/images/suha-marina/vez-na-kopnu-plovila.webp",
+    alt: "Plovila sigurno smještena na vezu na kopnu",
+  },
+  detail: {
+    src: "/images/suha-marina/odrzavanje-plovila-na-kopnu.webp",
+    alt: "Pristup plovilu na kopnu tijekom pregleda i održavanja",
+  },
+  launch: {
+    src: "/images/suha-marina/priprema-broda-za-sezonu.webp",
+    alt: "Priprema broda za povratak u more nakon suhog veza",
+  },
+};
+
+const title = "Suha marina Rab | Suhi vez i čuvanje plovila | Bracol";
+const description =
+  "Suha marina Bracol u Supetarskoj Dragi na otoku Rabu. Suhi vez i čuvanje plovila na kopnu uz mogućnost održavanja i pripreme broda za sezonu. Zatražite ponudu.";
+
+const location = {
+  street: "Supetarska Draga 487",
+  postalCode: "51280",
+  city: "Rab",
+  locality: "Supetarska Draga",
+  country: "Hrvatska",
+  full: "Supetarska Draga 487, 51280 Rab, Hrvatska",
+  mapHref:
+    "https://www.google.com/maps/search/?api=1&query=Supetarska%20Draga%20487%2C%2051280%20Rab%2C%20Hrvatska",
+  mapEmbed:
+    "https://maps.google.com/maps?q=Supetarska%20Draga%20487%2C%2051280%20Rab%2C%20Hrvatska&t=k&z=15&output=embed",
+};
+
+const siteBase = Astro.site ?? new URL(Astro.url.origin);
+const canonical = new URL(Astro.url.pathname, siteBase).toString();
+const ogImage = new URL(media.hero.src, siteBase).toString();
+
+const serviceSchema = {
+  "@context": "https://schema.org",
+  "@type": "Service",
+  name: "Suha marina i suhi vez Bracol na Rabu",
+  alternateName: ["Suhi vez Rab", "Vez na kopnu Rab", "Dry dock Rab"],
+  description,
+  provider: {
+    "@type": "LocalBusiness",
+    name: "Bracol",
+    url: new URL("/", siteBase).toString(),
+    address: {
+      "@type": "PostalAddress",
+      streetAddress: location.street,
+      addressLocality: location.locality,
+      postalCode: location.postalCode,
+      addressRegion: "Primorsko-goranska županija",
+      addressCountry: "HR",
+    },
+    hasMap: location.mapHref,
+  },
+  areaServed: {
+    "@type": "Place",
+    name: "Rab, Hrvatska",
+  },
+  url: canonical,
+  image: ogImage,
+  serviceType: "Suha marina, suhi vez i čuvanje plovila na kopnu",
+};
+
+const breadcrumbSchema = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  itemListElement: [
+    {
+      "@type": "ListItem",
+      position: 1,
+      name: "Bracol",
+      item: new URL("/", siteBase).toString(),
+    },
+    {
+      "@type": "ListItem",
+      position: 2,
+      name: "Suha marina Rab",
+      item: canonical,
+    },
+  ],
+};
+
+const benefits = [
+  {
+    number: "01",
+    title: "Ostaje na Rabu",
+    text: "Ako brod želite ostaviti blizu područja plovidbe, nema potrebe svake godine organizirati prijevoz s otoka i natrag.",
+  },
+  {
+    number: "02",
+    title: "Izvan mora",
+    text: "Suhi vez drži plovilo na kopnu između sezona ili tijekom duljeg razdoblja kada ga ne koristite.",
+  },
+  {
+    number: "03",
+    title: "Lakši pristup",
+    text: "Trup i oprema dostupniji su za pregled, čišćenje i dogovoreno održavanje dok je brod na kopnu.",
+  },
+  {
+    number: "04",
+    title: "Priprema za sezonu",
+    text: "Termin smještaja i potrebne radove dogovaramo prema plovilu i planiranom povratku u more.",
+  },
+];
+
+const process = [
+  ["01", "Pošaljite dimenzije", "Za početak nam trebaju tip plovila, duljina, širina, približna masa i željeno razdoblje smještaja."],
+  ["02", "Provjerimo mjesto i termin", "Prema podacima o plovilu provjeravamo raspoloživost i dogovaramo termin dolaska."],
+  ["03", "Dolazak i smještaj", "Dogovaramo dolazak plovila i način smještaja na kopnu, zajedno s radovima koje želite napraviti tijekom boravka."],
+  ["04", "Preuzimanje i nova sezona", "Pred kraj smještaja dogovaramo završne radove, ako su potrebni, i termin preuzimanja plovila."],
+];
+
+const locationFacts = [
+  ["Supetarska Draga 487", "Bracol", "otok Rab"],
+  ["~5 km", "Lopar", "iz Supetarske Drage"],
+  ["~7 km", "grad Rab", "iz Supetarske Drage"],
+  ["~17 km", "trajekt Mišnjak", "veza s kopnom"],
+];
+
+const faqs = [
+  {
+    q: "Gdje se nalazi Bracol suha marina?",
+    a: `Bracol se nalazi na adresi ${location.full}, u Supetarskoj Dragi na otoku Rabu. Lokaciju možete otvoriti na karti u odjeljku iznad.`,
+  },
+  {
+    q: "Mogu li ostaviti brod na Rabu preko zime?",
+    a: "Za sezonski ili dulji smještaj pošaljite željeno razdoblje i podatke o plovilu. Dostupnost suhog veza ovisi o terminu i dimenzijama broda.",
+  },
+  {
+    q: "Koje dimenzije plovila primate na suhi vez?",
+    a: "Kapacitet ovisi o konkretnom plovilu i raspoloživom mjestu. U upitu pošaljite duljinu, širinu i približnu masu kako bismo mogli provjeriti smještaj.",
+  },
+  {
+    q: "Mogu li dogovoriti održavanje dok je plovilo na kopnu?",
+    a: "Bracol se bavi popravkom i održavanjem plovila. Navedite što želite napraviti na brodu pa ćemo uz termin smještaja provjeriti i mogućnost dogovorenih radova.",
+  },
+  {
+    q: "Što trebam poslati za ponudu suhog veza?",
+    a: "Pošaljite tip plovila, duljinu, širinu, približnu masu, željeni datum dolaska i okvirno trajanje smještaja. Fotografija plovila također može pomoći kod dogovora.",
+  },
+  {
+    q: "Je li dry dock isto što i suha marina?",
+    a: "Izraz dry dock često se koristi u internetskim pretragama za radove ili smještaj plovila izvan vode. Za čuvanje broda na kopnu precizniji su izrazi suha marina, suhi vez ili vez na kopnu.",
+  },
+];
+---
+
+<MainLayout
+  title={title}
+  description={description}
+  lang="hr"
+>
+  <script
+    is:inline
+    type="application/ld+json"
+    set:html={JSON.stringify(serviceSchema)}
+  ></script>
+
+  <script
+    is:inline
+    type="application/ld+json"
+    set:html={JSON.stringify(breadcrumbSchema)}
+  ></script>
+
+    <main class="dry-page">
+      <section class="dry-hero" aria-labelledby="dry-hero-title">
+        <img
+          class="dry-hero-media"
+          src={media.hero.src}
+          alt={media.hero.alt}
+          width="1920"
+          height="1080"
+          loading="eager"
+          fetchpriority="high"
+          decoding="async"
+        />
+        <div class="dry-hero-shade" aria-hidden="true"></div>
+
+        <div class="site-shell dry-hero-content">
+          <p class="dry-kicker">Supetarska Draga · Otok Rab</p>
+          <h1 id="dry-hero-title" class="dry-hero-title">
+            <span>Suha marina na Rabu.</span>
+            <span class="dry-hero-title-accent">Suhi vez bez godišnjeg transporta.</span>
+          </h1>
+          <div class="dry-hero-bottom">
+            <p class="dry-hero-lead">
+              Ostavite brod na Rabu i nakon sezone. Bracol u Supetarskoj Dragi nudi suhi vez
+              za vlasnike koji žele plovilo blizu mora, dostupno za pregled, održavanje i pripremu.
+            </p>
+            <a class="hero-cta" href="#upit">
+              <span class="hero-cta-text">Zatraži ponudu</span>
+              <span class="hero-cta-arrow" aria-hidden="true">
+                <svg viewBox="0 0 24 24">
+                  <path d="M7 17 17 7"></path>
+                  <path d="M8 7h9v9"></path>
+                </svg>
+              </span>
+            </a>
+          </div>
+        </div>
+
+        <a class="dry-scroll-cue" href="#sto-je-suha-marina" aria-label="Saznajte više o suhoj marini">
+          <span>Otkrij</span>
+          <span aria-hidden="true">↓</span>
+        </a>
+      </section>
+
+      <section id="sto-je-suha-marina" class="dry-intro dry-reveal">
+        <div class="site-shell dry-intro-grid">
+          <p class="dry-section-index">01 / Suha marina Rab</p>
+          <div>
+            <h2 class="dry-display">
+              Brod ostaje na otoku.<br />
+              <span>Vi dolazite kada ga trebate.</span>
+            </h2>
+            <div class="dry-copy-grid">
+              <p>
+                Ako svake godine prevozite brod s Raba na kopno i natrag, <strong>suhi vez</strong> je jednostavnije rješenje.
+                Plovilo ostaje u Supetarskoj Dragi, izvan mora, a vi izbjegavate ponavljanje iste logistike
+                na početku i kraju sezone.
+              </p>
+              <p>
+                <strong>Vez na kopnu</strong> odgovara vlasnicima koji brod koriste sezonski, žele ga ostaviti preko zime
+                ili trebaju pristup trupu i opremi prije servisa. Kod upita pošaljite duljinu, širinu i približnu masu
+                plovila kako bismo mogli provjeriti raspoloživo mjesto.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="dry-story" aria-label="Prednosti suhog veza">
+        <article class="dry-story-row dry-reveal">
+          <div class="dry-story-media">
+            <img
+              src={media.storage.src}
+              alt={media.storage.alt}
+              width="1600"
+              height="1200"
+              loading="lazy"
+              decoding="async"
+            />
+          </div>
+          <div class="dry-story-copy">
+            <p class="dry-section-index">02 / Suhi vez</p>
+            <h2>Kad ne plovite, brod ne mora ostati u moru.</h2>
+            <p>
+              Dulji boravak u moru znači stalnu izloženost soli, obraštaju i vremenskim uvjetima.
+              Na suhom vezu brod je izvan vode i lakše je vidjeti stanje trupa, oprati ga i planirati radove prije nove sezone.
+            </p>
+            <a class="dry-text-link" href="#prednosti">Provjeri smještaj <span aria-hidden="true">↗</span></a>
+          </div>
+        </article>
+
+        <article class="dry-story-row dry-story-row--reverse dry-reveal">
+          <div class="dry-story-media">
+            <img
+              src={media.detail.src}
+              alt={media.detail.alt}
+              width="1600"
+              height="1200"
+              loading="lazy"
+              decoding="async"
+            />
+          </div>
+          <div class="dry-story-copy">
+            <p class="dry-section-index">03 / Servis i održavanje</p>
+            <h2>Smještaj i radovi na jednom mjestu.</h2>
+            <p>
+              Bracol je brodograđevni obrt iz Supetarske Drage koji se bavi gradnjom, popravkom i održavanjem plovila.
+              Ako brod tijekom boravka na kopnu treba pregled ili dogovoreni zahvat, detalje možemo definirati uz smještaj.
+            </p>
+            <a class="dry-text-link" href="/odrzavanje/">Održavanje plovila <span aria-hidden="true">↗</span></a>
+          </div>
+        </article>
+
+        <article class="dry-story-row dry-reveal">
+          <div class="dry-story-media">
+            <img
+              src={media.launch.src}
+              alt={media.launch.alt}
+              width="1600"
+              height="1200"
+              loading="lazy"
+              decoding="async"
+            />
+          </div>
+          <div class="dry-story-copy">
+            <p class="dry-section-index">04 / Priprema za sezonu</p>
+            <h2>Dođete na Rab. Brod vas čeka ovdje.</h2>
+            <p>
+              Prije povratka u more lakše je organizirati pranje, pregled trupa, provjeru opreme i dogovorene radove dok je plovilo na kopnu.
+              Cilj je jednostavan: manje vremena na logistiku, više vremena za plovidbu.
+            </p>
+            <a class="dry-text-link" href="#upit">Pošalji podatke o plovilu <span aria-hidden="true">↗</span></a>
+          </div>
+        </article>
+      </section>
+
+      <section id="prednosti" class="dry-benefits">
+        <div class="site-shell">
+          <div class="dry-section-head dry-reveal">
+            <p class="dry-section-index">05 / Zašto vez na kopnu</p>
+            <h2 class="dry-display dry-display--smaller">Brod na Rabu.<br /><span>Manje logistike.</span></h2>
+          </div>
+
+          <div class="dry-benefit-grid">
+            {benefits.map((item) => (
+              <article class="dry-benefit-card dry-reveal">
+                <span class="dry-benefit-number">{item.number}</span>
+                <h3>{item.title}</h3>
+                <p>{item.text}</p>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section class="dry-process">
+        <div class="site-shell dry-process-grid">
+          <div class="dry-process-heading dry-reveal">
+            <p class="dry-section-index">06 / Kako funkcionira</p>
+            <h2>Kako dogovaramo suhi vez.</h2>
+          </div>
+
+          <ol class="dry-process-list">
+            {process.map(([number, heading, text]) => (
+              <li class="dry-process-item dry-reveal">
+                <span>{number}</span>
+                <div>
+                  <h3>{heading}</h3>
+                  <p>{text}</p>
+                </div>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </section>
+
+      <section class="dry-seo-copy">
+        <div class="site-shell dry-seo-grid">
+          <p class="dry-section-index">07 / Suhi vez na Rabu</p>
+          <article class="dry-reveal">
+            <h2>Suha marina za vlasnike koji žele ostaviti brod na Rabu.</h2>
+            <p>
+              Bracol se nalazi u Supetarskoj Dragi na otoku Rabu. Ako tražite <strong>suhi vez na Rabu</strong>,
+              <strong>vez na kopnu</strong> ili mjesto za čuvanje broda između sezona, prednost lokacije je jednostavna:
+              plovilo ostaje na otoku i blizu mora, bez ponovnog prijevoza na kopno nakon svake sezone.
+            </p>
+            <p>
+              Izraz <strong>dry dock</strong> često se koristi u pretragama za različite vrste smještaja i rada na plovilu izvan vode.
+              Za dulji smještaj preciznije govorimo o suhom vezu odnosno čuvanju plovila na kopnu. Ako uz smještaj trebate servis,
+              popravak ili održavanje, u upitu napišite što je potrebno napraviti kako bismo provjerili mogućnosti i termin.
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <section id="lokacija" class="dry-location" aria-labelledby="location-title">
+        <div class="site-shell">
+          <div class="dry-location-head dry-reveal">
+            <div>
+              <p class="dry-location-kicker">08 / Lokacija</p>
+              <h2 id="location-title">Supetarska Draga.<br /><span>Na Rabu, blizu mora.</span></h2>
+            </div>
+            <div class="dry-location-copy">
+              <p>
+                Bracol se nalazi na adresi <strong>{location.full}</strong>. Lokacija je praktična za vlasnike koji plove oko Raba,
+                Lopara i Kvarnera i žele brod ostaviti na otoku između sezona.
+              </p>
+              <a class="dry-location-link" href={location.mapHref} target="_blank" rel="noopener noreferrer">
+                Otvori u Google Maps <span aria-hidden="true">↗</span>
+              </a>
+            </div>
+          </div>
+
+          <div class="dry-location-facts" aria-label="Orijentacijske udaljenosti iz Supetarske Drage">
+            {locationFacts.map(([value, label, note]) => (
+              <article class="dry-location-fact dry-reveal">
+                <strong>{value}</strong>
+                <span>{label}</span>
+                <small>{note}</small>
+              </article>
+            ))}
+          </div>
+
+          <div class="dry-map-wrap dry-reveal">
+            <iframe
+              class="dry-map"
+              src={location.mapEmbed}
+              title="Lokacija Bracol suhe marine u Supetarskoj Dragi na otoku Rabu"
+              loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade"
+              allowfullscreen
+            ></iframe>
+          </div>
+          <p class="dry-location-note">
+            Udaljenosti su orijentacijske i odnose se na Supetarsku Dragu; stvarna ruta ovisi o polazištu i prometu.
+          </p>
+        </div>
+      </section>
+
+      <section class="dry-faq" aria-labelledby="faq-title">
+        <div class="site-shell dry-faq-grid">
+          <div class="dry-faq-heading dry-reveal">
+            <p class="dry-section-index">09 / Česta pitanja</p>
+            <h2 id="faq-title">Suhi vez na Rabu — česta pitanja.</h2>
+          </div>
+
+          <div class="dry-faq-list">
+            {faqs.map((faq, index) => (
+              <details class="dry-faq-item dry-reveal" open={index === 0}>
+                <summary>
+                  <span>{faq.q}</span>
+                  <span class="dry-faq-icon" aria-hidden="true">+</span>
+                </summary>
+                <div class="dry-faq-answer">
+                  <p>{faq.a}</p>
+                </div>
+              </details>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section id="upit" class="dry-cta-section">
+        <div class="site-shell dry-cta-inner dry-reveal">
+          <p class="dry-section-index">10 / Upit za suhi vez</p>
+          <h2>
+            Treba vam suhi vez<br />
+            <span>na Rabu?</span>
+          </h2>
+          <p>
+            Pošaljite dimenzije plovila i željeno razdoblje smještaja. Provjerit ćemo raspoloživost i javiti vam što možemo organizirati za smještaj i eventualne radove.
+          </p>
+          <div class="dry-cta-actions">
+            <a class="hero-cta" href="/kontakt/?usluga=suha-marina">
+              <span class="hero-cta-text">Zatraži ponudu</span>
+              <span class="hero-cta-arrow" aria-hidden="true">
+                <svg viewBox="0 0 24 24">
+                  <path d="M7 17 17 7"></path>
+                  <path d="M8 7h9v9"></path>
+                </svg>
+              </span>
+            </a>
+            <a class="dry-secondary-link" href="/odrzavanje/">Pogledaj održavanje plovila</a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+<script>
+      const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+      if (!reducedMotion && "IntersectionObserver" in window) {
+        const observer = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                entry.target.classList.add("is-visible");
+                observer.unobserve(entry.target);
+              }
+            });
+          },
+          { threshold: 0.12, rootMargin: "0px 0px -8% 0px" }
+        );
+
+        document.querySelectorAll(".dry-reveal").forEach((el) => observer.observe(el));
+      } else {
+        document.querySelectorAll(".dry-reveal").forEach((el) => el.classList.add("is-visible"));
+      }
+</script>
+</MainLayout>
+
+<style>
+  .dry-page {
+    --dry-border: rgba(255, 255, 255, 0.14);
+    --dry-muted: rgba(255, 255, 255, 0.62);
+    background: var(--background);
+    color: var(--foreground);
+  }
+
+  .dry-hero {
+    position: relative;
+    min-height: 100svh;
+    overflow: hidden;
+    background: var(--background);
+  }
+
+  .dry-hero-media,
+  .dry-hero-shade {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+
+  .dry-hero-media {
+    object-fit: cover;
+    object-position: center;
+    transform: scale(1.015);
+  }
+
+  .dry-hero-shade {
+    background:
+      linear-gradient(180deg, rgba(1, 9, 15, 0.42) 0%, rgba(1, 9, 15, 0.06) 42%, rgba(1, 9, 15, 0.76) 100%),
+      linear-gradient(90deg, rgba(1, 9, 15, 0.36) 0%, transparent 52%);
+  }
+
+  .dry-hero-content {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    min-height: 100svh;
+    padding-top: clamp(120px, 16vh, 190px);
+    padding-bottom: clamp(58px, 8vh, 100px);
+    flex-direction: column;
+    justify-content: space-between;
+  }
+
+  .dry-kicker,
+  .dry-section-index {
+    margin: 0;
+    color: rgba(255, 255, 255, 0.58);
+    font-size: 11px;
+    font-weight: 700;
+    line-height: 1.2;
+    letter-spacing: 0.17em;
+    text-transform: uppercase;
+  }
+
+  .dry-hero-title {
+    max-width: 1500px;
+    margin: auto 0 0;
+    font-size: clamp(58px, 9.5vw, 170px);
+    font-weight: 700;
+    line-height: 0.83;
+    letter-spacing: -0.068em;
+  }
+
+  .dry-hero-title span {
+    display: block;
+  }
+
+  .dry-hero-title-accent {
+    color: var(--accent);
+  }
+
+  .dry-hero-bottom {
+    display: grid;
+    grid-template-columns: minmax(0, 620px) auto;
+    align-items: end;
+    justify-content: space-between;
+    gap: 40px;
+    margin-top: clamp(40px, 8vh, 90px);
+  }
+
+  .dry-hero-lead {
+    max-width: 620px;
+    margin: 0;
+    color: rgba(255, 255, 255, 0.82);
+    font-size: clamp(18px, 1.7vw, 27px);
+    font-weight: 500;
+    line-height: 1.2;
+    letter-spacing: -0.025em;
+  }
+
+  .dry-scroll-cue {
+    position: absolute;
+    right: 4%;
+    bottom: 28px;
+    z-index: 3;
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    color: rgba(255, 255, 255, 0.58);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+  }
+
+  .dry-intro,
+  .dry-benefits,
+  .dry-process,
+  .dry-seo-copy,
+  .dry-location,
+  .dry-faq,
+  .dry-cta-section {
+    border-top: 1px solid var(--dry-border);
+  }
+
+  .dry-intro {
+    padding-block: clamp(90px, 13vw, 210px);
+  }
+
+  .dry-intro-grid,
+  .dry-seo-grid {
+    display: grid;
+    grid-template-columns: minmax(120px, 0.34fr) minmax(0, 1.66fr);
+    gap: clamp(42px, 8vw, 150px);
+  }
+
+  .dry-display {
+    margin: 0;
+    font-size: clamp(52px, 8vw, 138px);
+    font-weight: 700;
+    line-height: 0.86;
+    letter-spacing: -0.065em;
+  }
+
+  .dry-display span {
+    color: var(--accent);
+  }
+
+  .dry-display--smaller {
+    font-size: clamp(48px, 7vw, 118px);
+  }
+
+  .dry-copy-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: clamp(30px, 6vw, 100px);
+    margin-top: clamp(60px, 8vw, 130px);
+  }
+
+  .dry-copy-grid p,
+  .dry-story-copy p,
+  .dry-seo-grid article p,
+  .dry-cta-inner > p {
+    margin: 0;
+    color: var(--dry-muted);
+    font-size: clamp(17px, 1.35vw, 22px);
+    font-weight: 500;
+    line-height: 1.55;
+    letter-spacing: -0.015em;
+  }
+
+  .dry-copy-grid strong,
+  .dry-seo-grid strong {
+    color: rgba(255, 255, 255, 0.92);
+    font-weight: 600;
+  }
+
+  .dry-story {
+    border-top: 1px solid var(--dry-border);
+  }
+
+  .dry-story-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1.18fr) minmax(360px, 0.82fr);
+    min-height: min(820px, 86vh);
+    border-bottom: 1px solid var(--dry-border);
+  }
+
+  .dry-story-row--reverse {
+    grid-template-columns: minmax(360px, 0.82fr) minmax(0, 1.18fr);
+  }
+
+  .dry-story-row--reverse .dry-story-media {
+    order: 2;
+  }
+
+  .dry-story-row--reverse .dry-story-copy {
+    order: 1;
+    border-left: 0;
+    border-right: 1px solid var(--dry-border);
+  }
+
+  .dry-story-media {
+    min-width: 0;
+    overflow: hidden;
+  }
+
+  .dry-story-media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 1.2s cubic-bezier(0.19, 1, 0.22, 1);
+  }
+
+  .dry-story-row:hover .dry-story-media img {
+    transform: scale(1.025);
+  }
+
+  .dry-story-copy {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 30px;
+    padding: clamp(45px, 7vw, 120px);
+    border-left: 1px solid var(--dry-border);
+  }
+
+  .dry-story-copy h2 {
+    max-width: 720px;
+    margin: 0;
+    font-size: clamp(44px, 5vw, 88px);
+    font-weight: 700;
+    line-height: 0.94;
+    letter-spacing: -0.055em;
+  }
+
+  .dry-story-copy p:not(.dry-section-index) {
+    max-width: 620px;
+  }
+
+  .dry-text-link,
+  .dry-secondary-link {
+    display: inline-flex;
+    width: fit-content;
+    align-items: center;
+    gap: 12px;
+    margin-top: 8px;
+    padding-bottom: 5px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.48);
+    color: rgba(255, 255, 255, 0.94);
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.01em;
+    transition: color 180ms ease, border-color 180ms ease;
+  }
+
+  .dry-text-link:hover,
+  .dry-secondary-link:hover {
+    color: var(--accent);
+    border-color: var(--accent);
+  }
+
+  .dry-benefits {
+    padding-block: clamp(95px, 12vw, 190px);
+  }
+
+  .dry-section-head {
+    display: grid;
+    grid-template-columns: minmax(120px, 0.34fr) minmax(0, 1.66fr);
+    gap: clamp(42px, 8vw, 150px);
+    align-items: start;
+  }
+
+  .dry-benefit-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    margin-top: clamp(80px, 10vw, 150px);
+    border-top: 1px solid var(--dry-border);
+    border-left: 1px solid var(--dry-border);
+  }
+
+  .dry-benefit-card {
+    min-height: 360px;
+    padding: clamp(28px, 3vw, 50px);
+    border-right: 1px solid var(--dry-border);
+    border-bottom: 1px solid var(--dry-border);
+  }
+
+  .dry-benefit-number {
+    display: block;
+    color: var(--accent);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.15em;
+  }
+
+  .dry-benefit-card h3 {
+    margin: clamp(75px, 8vw, 130px) 0 20px;
+    font-size: clamp(28px, 2.5vw, 45px);
+    line-height: 0.95;
+    letter-spacing: -0.045em;
+  }
+
+  .dry-benefit-card p {
+    margin: 0;
+    color: var(--dry-muted);
+    font-size: 15px;
+    line-height: 1.55;
+  }
+
+  .dry-process {
+    padding-block: clamp(90px, 12vw, 180px);
+  }
+
+  .dry-process-grid {
+    display: grid;
+    grid-template-columns: minmax(280px, 0.78fr) minmax(0, 1.22fr);
+    gap: clamp(60px, 10vw, 170px);
+  }
+
+  .dry-process-heading {
+    position: sticky;
+    top: 140px;
+    align-self: start;
+  }
+
+  .dry-process-heading h2,
+  .dry-faq-heading h2 {
+    margin: 32px 0 0;
+    font-size: clamp(46px, 5.8vw, 96px);
+    font-weight: 700;
+    line-height: 0.92;
+    letter-spacing: -0.06em;
+  }
+
+  .dry-process-list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    border-top: 1px solid var(--dry-border);
+  }
+
+  .dry-process-item {
+    display: grid;
+    grid-template-columns: 72px minmax(0, 1fr);
+    gap: 24px;
+    padding: clamp(34px, 5vw, 72px) 0;
+    border-bottom: 1px solid var(--dry-border);
+  }
+
+  .dry-process-item > span {
+    color: var(--accent);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+  }
+
+  .dry-process-item h3 {
+    margin: 0 0 18px;
+    font-size: clamp(28px, 3vw, 50px);
+    line-height: 1;
+    letter-spacing: -0.045em;
+  }
+
+  .dry-process-item p {
+    max-width: 670px;
+    margin: 0;
+    color: var(--dry-muted);
+    font-size: 16px;
+    line-height: 1.6;
+  }
+
+  .dry-seo-copy {
+    padding-block: clamp(90px, 12vw, 180px);
+  }
+
+  .dry-seo-grid article h2 {
+    max-width: 1000px;
+    margin: 0 0 60px;
+    font-size: clamp(48px, 6.5vw, 108px);
+    line-height: 0.9;
+    letter-spacing: -0.06em;
+  }
+
+  .dry-seo-grid article p {
+    max-width: 920px;
+    margin-top: 28px;
+  }
+
+  .dry-location {
+    padding-block: clamp(90px, 11vw, 165px);
+    background: #f3f1eb;
+    color: #02192a;
+  }
+
+  .dry-location-head {
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(320px, 0.85fr);
+    gap: clamp(50px, 8vw, 140px);
+    align-items: start;
+  }
+
+  .dry-location-kicker {
+    margin: 0 0 28px;
+    color: rgba(2, 25, 42, 0.62);
+    font-size: 11px;
+    font-weight: 700;
+    line-height: 1.2;
+    letter-spacing: 0.17em;
+    text-transform: uppercase;
+  }
+
+  .dry-location-head h2 {
+    max-width: 900px;
+    margin: 0;
+    font-size: clamp(48px, 6.3vw, 104px);
+    font-weight: 700;
+    line-height: 0.91;
+    letter-spacing: -0.06em;
+  }
+
+  .dry-location-head h2 span {
+    color: #087785;
+  }
+
+  .dry-location-copy {
+    padding-top: clamp(6px, 2vw, 30px);
+  }
+
+  .dry-location-copy p {
+    max-width: 650px;
+    margin: 0;
+    color: rgba(2, 25, 42, 0.78);
+    font-size: clamp(17px, 1.25vw, 21px);
+    font-weight: 500;
+    line-height: 1.55;
+    letter-spacing: -0.015em;
+  }
+
+  .dry-location-copy strong {
+    color: #02192a;
+    font-weight: 700;
+  }
+
+  .dry-location-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 28px;
+    padding-bottom: 5px;
+    border-bottom: 1px solid rgba(2, 25, 42, 0.45);
+    color: #02192a;
+    font-size: 13px;
+    font-weight: 700;
+  }
+
+  .dry-location-facts {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    margin-top: clamp(70px, 8vw, 125px);
+    border-top: 1px solid rgba(2, 25, 42, 0.16);
+    border-bottom: 1px solid rgba(2, 25, 42, 0.16);
+  }
+
+  .dry-location-fact {
+    min-width: 0;
+    padding: clamp(28px, 3vw, 46px) clamp(22px, 3vw, 44px);
+    border-right: 1px solid rgba(2, 25, 42, 0.16);
+  }
+
+  .dry-location-fact:first-child {
+    padding-left: 0;
+  }
+
+  .dry-location-fact:last-child {
+    border-right: 0;
+  }
+
+  .dry-location-fact strong,
+  .dry-location-fact span,
+  .dry-location-fact small {
+    display: block;
+  }
+
+  .dry-location-fact strong {
+    margin-bottom: 14px;
+    font-size: clamp(24px, 2.3vw, 38px);
+    line-height: 1;
+    letter-spacing: -0.045em;
+  }
+
+  .dry-location-fact span {
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 1.35;
+  }
+
+  .dry-location-fact small {
+    margin-top: 5px;
+    color: rgba(2, 25, 42, 0.58);
+    font-size: 12px;
+    line-height: 1.4;
+  }
+
+  .dry-map-wrap {
+    position: relative;
+    height: clamp(430px, 57vw, 780px);
+    margin-top: clamp(40px, 5vw, 70px);
+    overflow: hidden;
+    background: #d8dfe3;
+  }
+
+  .dry-map {
+    width: 100%;
+    height: 100%;
+    border: 0;
+    filter: saturate(0.92) contrast(1.02);
+  }
+
+  .dry-location-note {
+    margin: 14px 0 0;
+    color: rgba(2, 25, 42, 0.52);
+    font-size: 11px;
+    line-height: 1.5;
+  }
+
+  .dry-faq {
+    padding-block: clamp(90px, 12vw, 180px);
+  }
+
+  .dry-faq-grid {
+    display: grid;
+    grid-template-columns: minmax(280px, 0.78fr) minmax(0, 1.22fr);
+    gap: clamp(60px, 10vw, 170px);
+  }
+
+  .dry-faq-list {
+    border-top: 1px solid var(--dry-border);
+  }
+
+  .dry-faq-item {
+    border-bottom: 1px solid var(--dry-border);
+  }
+
+  .dry-faq-item summary {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 36px;
+    gap: 26px;
+    align-items: center;
+    padding: 30px 0;
+    cursor: pointer;
+    list-style: none;
+    font-size: clamp(20px, 2vw, 31px);
+    font-weight: 600;
+    line-height: 1.2;
+    letter-spacing: -0.035em;
+  }
+
+  .dry-faq-item summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .dry-faq-icon {
+    display: grid;
+    width: 36px;
+    height: 36px;
+    place-items: center;
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    border-radius: 50%;
+    color: var(--accent);
+    transition: transform 220ms ease;
+  }
+
+  .dry-faq-item[open] .dry-faq-icon {
+    transform: rotate(45deg);
+  }
+
+  .dry-faq-answer {
+    overflow: hidden;
+    padding: 0 60px 30px 0;
+  }
+
+  .dry-faq-answer p {
+    max-width: 760px;
+    margin: 0;
+    color: var(--dry-muted);
+    font-size: 16px;
+    line-height: 1.65;
+  }
+
+  .dry-cta-section {
+    padding-block: clamp(100px, 14vw, 220px);
+  }
+
+  .dry-cta-inner h2 {
+    max-width: 1260px;
+    margin: 45px 0 50px;
+    font-size: clamp(62px, 9vw, 155px);
+    font-weight: 700;
+    line-height: 0.84;
+    letter-spacing: -0.068em;
+  }
+
+  .dry-cta-inner h2 span {
+    color: var(--accent);
+  }
+
+  .dry-cta-inner > p {
+    max-width: 720px;
+  }
+
+  .dry-cta-actions {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+    margin-top: 52px;
+    flex-wrap: wrap;
+  }
+
+  .dry-reveal {
+    opacity: 0;
+    transform: translateY(28px);
+    transition: opacity 700ms ease, transform 900ms cubic-bezier(0.19, 1, 0.22, 1);
+  }
+
+  .dry-reveal.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  @media (max-width: 1050px) {
+    .dry-benefit-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .dry-story-row,
+    .dry-story-row--reverse {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+
+  @media (max-width: 760px) {
+    .dry-hero {
+      min-height: 760px;
+    }
+
+    .dry-hero-content {
+      min-height: 760px;
+      padding-top: 110px;
+      padding-bottom: 44px;
+    }
+
+    .dry-hero-media {
+      object-position: 58% center;
+    }
+
+    .dry-hero-title {
+      font-size: clamp(56px, 17vw, 88px);
+      line-height: 0.88;
+    }
+
+    .dry-hero-bottom {
+      grid-template-columns: 1fr;
+      gap: 28px;
+      align-items: start;
+    }
+
+    .dry-scroll-cue {
+      display: none;
+    }
+
+    .dry-intro-grid,
+    .dry-section-head,
+    .dry-seo-grid,
+    .dry-process-grid,
+    .dry-faq-grid {
+      grid-template-columns: 1fr;
+      gap: 42px;
+    }
+
+    .dry-copy-grid {
+      grid-template-columns: 1fr;
+      gap: 24px;
+      margin-top: 55px;
+    }
+
+    .dry-story-row,
+    .dry-story-row--reverse {
+      grid-template-columns: 1fr;
+      min-height: 0;
+    }
+
+    .dry-story-row--reverse .dry-story-media,
+    .dry-story-row--reverse .dry-story-copy {
+      order: initial;
+    }
+
+    .dry-story-row--reverse .dry-story-copy,
+    .dry-story-copy {
+      border: 0;
+      border-top: 1px solid var(--dry-border);
+    }
+
+    .dry-story-media {
+      aspect-ratio: 4 / 3;
+    }
+
+    .dry-story-copy {
+      padding: 52px 8% 65px;
+    }
+
+    .dry-benefit-grid {
+      grid-template-columns: 1fr;
+      margin-top: 60px;
+    }
+
+    .dry-benefit-card {
+      min-height: 300px;
+    }
+
+    .dry-process-heading {
+      position: static;
+    }
+
+    .dry-process-item {
+      grid-template-columns: 48px minmax(0, 1fr);
+    }
+
+    .dry-faq-answer {
+      padding-right: 0;
+    }
+
+    .dry-location-head {
+      grid-template-columns: 1fr;
+      gap: 34px;
+    }
+
+    .dry-location-facts {
+      grid-template-columns: 1fr 1fr;
+      margin-top: 55px;
+    }
+
+    .dry-location-fact,
+    .dry-location-fact:first-child {
+      padding: 26px 20px;
+      border-bottom: 1px solid rgba(2, 25, 42, 0.16);
+    }
+
+    .dry-location-fact:nth-child(2n) {
+      border-right: 0;
+    }
+
+    .dry-location-fact:nth-last-child(-n + 2) {
+      border-bottom: 0;
+    }
+
+    .dry-map-wrap {
+      height: 58svh;
+      min-height: 420px;
+      margin-top: 34px;
+    }
+
+    .dry-cta-actions {
+      align-items: flex-start;
+      flex-direction: column;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .dry-reveal,
+    .dry-story-media img {
+      opacity: 1;
+      transform: none;
+      transition: none;
+    }
+  }
+</style>
